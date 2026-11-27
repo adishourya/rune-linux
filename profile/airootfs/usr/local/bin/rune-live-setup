@@ -1,0 +1,6 @@
+#!/bin/sh
+# Live session only: the user that's logged in on tty1. Made at boot, so it's never in the image the
+# installer copies.
+id liveuser >/dev/null 2>&1 && exit 0
+useradd -m -G wheel,video,audio,input,storage -s /bin/bash liveuser
+passwd -d liveuser >/dev/null

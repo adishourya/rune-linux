@@ -1,0 +1,8 @@
+#!/bin/sh
+# Calamares, inside the new system, last: the installer and its own dependencies come out.
+set -u
+pacman -Rns --noconfirm rune-calamares calamares mkinitcpio-archiso 2>&1 || true
+# The live image's root has no password; the new user gets sudo (wheel) instead.
+passwd -l root
+rm -f /etc/xdg/autostart/rune-install.desktop   # in case the live one survived
+exit 0

@@ -1,0 +1,58 @@
+# The rune desktop: Hyprland + the rune Quickshell bar + runeterm, as every new user's defaults.
+# A meta-package too: its depends are the whole desktop. The configs come from ../../desktop
+# (scripts/sync-desktop.sh copies them from the hyprland-rune dotfiles).
+pkgname=rune-desktop
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Hyprland, the rune Quickshell bar and runeterm, set up as rune-linux's desktop"
+arch=(any)
+url="https://github.com/adishourya/rune-linux"
+license=(MIT)
+depends=(
+    # session
+    hyprland xdg-desktop-portal-hyprland hyprpolkitagent uwsm ly quickshell
+    # terminal, browser, fonts
+    runeterm-git foot firefox ttf-martian-mono inter-font noto-fonts-emoji ttf-dejavu
+    # sound, network, bluetooth
+    pipewire pipewire-pulse wireplumber networkmanager network-manager-applet iwd
+    bluez bluez-utils bluez-tools
+    # what the bar, its launcher and file manager, and the key bindings call
+    dunst libnotify wl-clipboard cliphist grim slurp brightnessctl playerctl jq file fd fzf
+    ffmpeg poppler yazi libqalculate hunspell hunspell-en_gb python xdg-utils glib2
+)
+install=rune-desktop.install
+source=("wordnet-3.0.zip::https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip"
+        firefox-policies.json)
+sha256sums=('cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59'
+            SKIP)
+noextract=("wordnet-3.0.zip")
+
+package() {
+    local desktop="$startdir/../../desktop"
+    [ -d "$desktop/config/hypr" ] || { echo "desktop/ is empty: run scripts/sync-desktop.sh"; return 1; }
+
+    # every new user's ~/.config
+    install -d "$pkgdir/etc/skel/.config"
+    cp -r "$desktop/config/." "$pkgdir/etc/skel/.config/"
+
+    # system settings: the lid (logind), Wi-Fi through iwd (NetworkManager). The NVIDIA S0ix option
+    # is kept aside; the installer's GPU step puts it in /etc/modprobe.d on NVIDIA machines only.
+    install -Dm644 "$desktop/system/logind.conf.d/lid.conf" "$pkgdir/etc/systemd/logind.conf.d/rune-lid.conf"
+    install -Dm644 "$desktop/system/NetworkManager/conf.d/"*.conf -t "$pkgdir/etc/NetworkManager/conf.d/"
+    install -Dm644 "$desktop/system/modprobe.d/nvidia-s0ix.conf" "$pkgdir/usr/share/rune/nvidia/nvidia-s0ix.conf"
+
+    # Firefox: the bar copies these into a new profile's chrome/ (Spooky.qml); the policy turns
+    # userChrome.css on and opens the sidebar with vertical tabs, which the styles expect.
+    install -Dm644 "$desktop/firefox/"*.css -t "$pkgdir/usr/share/rune/firefox/"
+    install -Dm644 firefox-policies.json "$pkgdir/usr/lib/firefox/distribution/policies.json"
+
+    # the bar's words tab: WordNet 3.0's database (dict.py reads it from /usr/share/wordnet)
+    install -d "$pkgdir/usr/share/wordnet"
+    bsdtar -xf wordnet-3.0.zip -C "$pkgdir/usr/share/wordnet" --strip-components 1 \
+        'wordnet/index.*' 'wordnet/data.*' 'wordnet/*.exc' 'wordnet/LICENSE'
+    rm -f "$pkgdir/usr/share/wordnet/index.sense"
+
+    # Hyprland's polkit agent, started with every graphical session (uwsm)
+    install -d "$pkgdir/etc/systemd/user/graphical-session.target.wants"
+    ln -s /usr/lib/systemd/user/hyprpolkitagent.service "$pkgdir/etc/systemd/user/graphical-session.target.wants/hyprpolkitagent.service"
+}

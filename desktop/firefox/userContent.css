@@ -1,0 +1,50 @@
+/* runeterm style for Firefox's own pages: the new tab page in the session's colour,
+   like the wallpaper. The colour is in rune-accent.css (written by the Quickshell bar). */
+@import "rune-accent.css";
+
+@-moz-document url("about:newtab"), url("about:home"), url("about:blank"), url("about:privatebrowsing") {
+  :root {
+    --newtab-background-color: #070708 !important;
+    --newtab-background-color-secondary: #121317 !important;
+    --newtab-text-primary-color: #eef0f3 !important;
+    --newtab-text-secondary-color: #8b919b !important;
+    /* no stock purple: the session's colour */
+    --color-accent-primary: var(--rune-accent) !important;
+    --color-accent-primary-hover: color-mix(in srgb, var(--rune-accent) 85%, white) !important;
+    --color-accent-primary-active: color-mix(in srgb, var(--rune-accent) 70%, white) !important;
+    --newtab-primary-action-background: var(--rune-accent) !important;
+    --newtab-primary-element-hover-color: color-mix(in srgb, var(--rune-accent) 85%, white) !important;
+    --button-background-color-primary: var(--rune-accent) !important;
+    --button-text-color-primary: #0b0b0d !important;
+    --newtab-element-hover-color: rgba(255, 255, 255, 0.06) !important;
+  }
+  /* The weather card and the customise button as runeterm cards. */
+  .weather, .card-outer, .personalize-button, .personalize-button-wrapper button {
+    border-radius: 12px !important;
+  }
+  body {
+    background-color: #070708 !important;
+    background-image:
+      radial-gradient(ellipse 70% 60% at 30% 10%,
+        color-mix(in srgb, var(--rune-accent) 20%, transparent),
+        color-mix(in srgb, var(--rune-accent) 7%, transparent) 50%,
+        transparent 100%),
+      linear-gradient(160deg,
+        color-mix(in srgb, var(--rune-accent) 26%, #000) 0%,
+        color-mix(in srgb, var(--rune-accent) 11%, #000) 55%,
+        #070708 100%) !important;
+    background-attachment: fixed !important;
+    font-family: "Inter", sans-serif !important;
+  }
+  /* Search box and shortcut tiles as runeterm cards. */
+  .search-wrapper .search-handoff-button, .search-wrapper input,
+  .top-site-outer .tile {
+    background-color: #121317 !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,.45), 0 14px 44px rgba(0,0,0,.4) !important;
+  }
+  .top-site-outer:hover .tile {
+    border-color: color-mix(in srgb, var(--rune-accent) 30%, transparent) !important;
+  }
+}

@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=rune
+Description=rune-linux: the rune on near-black, three dots breathing below it
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/rune
+ScriptFile=/usr/share/plymouth/themes/rune/rune.script

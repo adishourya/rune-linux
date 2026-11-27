@@ -1,0 +1,22 @@
+# rune-linux's installer: Calamares' settings, branding and the scripts that fit the install to the
+# machine. Lives only on the ISO; the install removes it.
+pkgname=rune-calamares
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="rune-linux's Calamares setup: settings, branding, hardware scripts"
+arch=(any)
+url="https://github.com/adishourya/rune-linux"
+license=(MIT)
+depends=(calamares pciutils sudo)
+backup=()
+
+package() {
+    local d="$startdir"
+    install -Dm644 "$d/settings.conf" "$pkgdir/etc/calamares/settings.conf"
+    install -Dm644 "$d/modules/"*.conf -t "$pkgdir/etc/calamares/modules/"
+    install -Dm644 "$d/branding/rune/"* -t "$pkgdir/usr/share/calamares/branding/rune/"
+    install -Dm755 "$d/scripts/"* -t "$pkgdir/usr/lib/rune/installer/"
+    install -Dm755 "$d/rune-install" "$pkgdir/usr/bin/rune-install"
+    install -Dm644 "$d/rune-install.desktop" "$pkgdir/usr/share/applications/rune-install.desktop"
+    install -Dm644 "$d/branding/rune/logo.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/rune-install.svg"
+}

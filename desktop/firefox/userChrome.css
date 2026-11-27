@@ -1,0 +1,304 @@
+/* runeterm style for Firefox: see ~/code/rune_ghostty/crates/runeterm/src/ui.rs.
+ *
+ * The page is a rounded card on a near-black window, like a runeterm split. Vertical tabs
+ * read like runeterm's sidebar tabs: the selected one gets a wash, border and glow in the
+ * session's colour. The colour is in rune-accent.css, which the Quickshell bar
+ * (~/.config/quickshell/rune) rewrites when the spooky session changes. Firefox reads it at
+ * startup.
+ */
+@import "rune-accent.css";
+
+:root {
+  --rune-window:    #070708;
+  --rune-surface0:  #0b0b0d;
+  --rune-surface1:  #121317;
+  --rune-surface3:  #16171a;
+  --rune-text:      #eef0f3;
+  --rune-dim:       #8b919b;
+  --rune-faint:     #565c66;
+  --rune-busy:      #3ccf6c;
+  --rune-attention: #ff9a3c;
+  --rune-hairline:  rgba(255, 255, 255, 0.05);
+  --rune-radius:    14px;
+  --rune-gap:       8px;
+
+  --rune-tint-04: color-mix(in srgb, var(--rune-accent) 4%,  transparent);
+  --rune-tint-07: color-mix(in srgb, var(--rune-accent) 7%,  transparent);
+  --rune-tint-08: color-mix(in srgb, var(--rune-accent) 8%,  transparent);
+  --rune-tint-12: color-mix(in srgb, var(--rune-accent) 12%, transparent);
+  --rune-tint-16: color-mix(in srgb, var(--rune-accent) 16%, transparent);
+  --rune-tint-17: color-mix(in srgb, var(--rune-accent) 17%, transparent);
+  --rune-tint-30: color-mix(in srgb, var(--rune-accent) 30%, transparent);
+  --rune-tint-45: color-mix(in srgb, var(--rune-accent) 45%, transparent);
+  --rune-tint-75: color-mix(in srgb, var(--rune-accent) 75%, transparent);
+
+  /* Firefox's own theme variables */
+  --toolbox-bgcolor:                     var(--rune-window) !important;
+  --toolbox-bgcolor-inactive:            var(--rune-window) !important;
+  --toolbar-bgcolor:                     var(--rune-window) !important;
+  --toolbar-color:                       var(--rune-text) !important;
+  --lwt-accent-color:                    var(--rune-window) !important;
+  --lwt-text-color:                      var(--rune-text) !important;
+  --tab-selected-bgcolor:                transparent !important;
+  --tab-selected-textcolor:              var(--rune-text) !important;
+  --toolbar-field-background-color:      var(--rune-surface1) !important;
+  --toolbar-field-focus-background-color: var(--rune-surface1) !important;
+  --toolbar-field-color:                 var(--rune-text) !important;
+  --toolbar-field-focus-color:           var(--rune-text) !important;
+  --toolbar-field-border-color:          var(--rune-hairline) !important;
+  --toolbarbutton-border-radius:         7px !important;
+  --toolbarbutton-hover-background:      rgba(255, 255, 255, 0.08) !important;
+  --toolbarbutton-active-background:     rgba(255, 255, 255, 0.14) !important;
+  --chrome-content-separator-color:      transparent !important;
+  --sidebar-background-color:            var(--rune-window) !important;
+  --sidebar-text-color:                  var(--rune-text) !important;
+  --sidebar-border-color:                transparent !important;
+  --focus-outline-color:                 var(--rune-tint-45) !important;
+  --arrowpanel-background:               var(--rune-surface1) !important;
+  --arrowpanel-color:                    var(--rune-text) !important;
+  --arrowpanel-border-color:             rgba(255, 255, 255, 0.09) !important;
+  --arrowpanel-border-radius:            12px !important;
+  --panel-separator-color:               var(--rune-hairline) !important;
+  --urlbarView-highlight-background:     var(--rune-tint-16) !important;
+  --urlbarView-highlight-color:          var(--rune-text) !important;
+  --urlbarView-hover-background:         rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Inter everywhere in the chrome, like runeterm's UI. */
+:root, #urlbar-input, .tab-label, menupopup, panel {
+  font-family: "Inter", sans-serif !important;
+}
+
+/* ------------------------------------------------------------------ the window */
+#main-window, #navigator-toolbox, #nav-bar, #PersonalToolbar, #titlebar, #browser,
+#sidebar-main, #sidebar-box, #tabbrowser-tabbox, #tabbrowser-tabpanels {
+  background-color: var(--rune-window) !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+#navigator-toolbox { border-bottom: none !important; }
+
+/* --------------------------------------------------------- the page as a card */
+#tabbrowser-tabbox {
+  margin: 0 var(--rune-gap) var(--rune-gap) 0 !important;
+  border-radius: var(--rune-radius) !important;
+  overflow: clip !important;
+  outline: 1px solid var(--rune-hairline) !important;
+  outline-offset: -1px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45), 0 14px 44px rgba(0, 0, 0, 0.55) !important;
+}
+.browserStack > browser { border-radius: var(--rune-radius) !important; }
+/* The sidebar's gone: the card takes the left edge too. */
+#sidebar-main[hidden] ~ #tabbrowser-tabbox,
+#sidebar-main:not([sidebar-launcher-expanded]) ~ #tabbrowser-tabbox { margin-left: 0 !important; }
+
+/* ------------------------------------------------------------------- nav bar */
+#nav-bar {
+  position: relative;
+  padding: 6px var(--rune-gap) 6px 4px !important;
+}
+
+/* The focused split's light, across the top: strongest in the middle, slowly breathing. */
+#nav-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--rune-accent) 7.6%, transparent) 20%,
+    var(--rune-tint-17) 50%,
+    color-mix(in srgb, var(--rune-accent) 7.6%, transparent) 80%,
+    transparent 100%);
+  animation: rune-breathe 7s ease-in-out infinite;
+}
+#nav-bar::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 15%; right: 15%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--rune-tint-75), transparent);
+  animation: rune-breathe 7s ease-in-out infinite;
+}
+@keyframes rune-breathe {
+  0%, 100% { opacity: 0.78; }
+  50%      { opacity: 1; }
+}
+
+/* Toolbar buttons: runeterm's tool(): quiet dim icons, a faint square on hover. */
+#nav-bar toolbarbutton .toolbarbutton-icon,
+#nav-bar toolbarbutton .toolbarbutton-badge-stack {
+  fill: var(--rune-dim) !important;
+  transition: fill 120ms ease-out;
+}
+#nav-bar toolbarbutton:hover .toolbarbutton-icon,
+#nav-bar toolbarbutton:hover .toolbarbutton-badge-stack { fill: var(--rune-text) !important; }
+
+/* The address bar: a card, hairline border; focused, it lights up in the session's colour. */
+#urlbar-background {
+  background-color: var(--rune-surface1) !important;
+  border: 1px solid var(--rune-hairline) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  transition: border-color 150ms ease-out, box-shadow 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+#urlbar[focused] > #urlbar-background,
+#urlbar[open] > #urlbar-background {
+  border-color: var(--rune-tint-45) !important;
+  box-shadow: 0 0 0 3px var(--rune-tint-12), 0 6px 22px var(--rune-tint-16) !important;
+  outline: none !important;
+}
+#urlbar-input { color: var(--rune-text) !important; }
+#urlbar-input::placeholder { color: var(--rune-faint) !important; }
+#identity-box, #tracking-protection-icon-container { fill: var(--rune-dim) !important; }
+#urlbar .urlbarView-row[selected] {
+  background: linear-gradient(var(--rune-tint-16), var(--rune-tint-04)) !important;
+  border-radius: 8px !important;
+}
+
+/* Bookmarks: dim text, light on hover. */
+#PersonalToolbar { padding: 0 var(--rune-gap) 4px !important; }
+#PersonalToolbar toolbarbutton.bookmark-item { color: var(--rune-dim) !important; border-radius: 7px !important; }
+#PersonalToolbar toolbarbutton.bookmark-item:hover { color: var(--rune-text) !important; }
+
+/* ------------------------------------------------------------- vertical tabs */
+#sidebar-main { padding: 0 2px 0 4px !important; }
+
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab {
+  padding-block: 1px !important;
+}
+
+/* Each tab: a 32px row, radius 8; dim until hovered or selected. */
+#tabbrowser-tabs[orient="vertical"] .tab-background {
+  border-radius: 9px !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  transition: background-color 120ms ease-out, border-color 150ms ease-out, box-shadow 200ms ease-out;
+}
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:hover:not([selected]) .tab-background {
+  background-color: rgba(255, 255, 255, 0.03) !important;
+}
+#tabbrowser-tabs[orient="vertical"] .tab-label {
+  color: var(--rune-dim) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+}
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:hover .tab-label { color: var(--rune-text) !important; }
+
+/* The selected tab: runeterm's active tab group. */
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[selected] .tab-background,
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[multiselected] .tab-background {
+  background: linear-gradient(180deg, var(--rune-tint-07), transparent),
+              rgba(255, 255, 255, 0.03) !important;
+  border-color: var(--rune-tint-16) !important;
+  box-shadow: 0 4px 18px var(--rune-tint-08) !important;
+}
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[selected] .tab-label {
+  color: var(--rune-text) !important;
+  font-weight: 600 !important;
+}
+
+/* Favicons on a small tinted tile, like runeterm's program logos. */
+#tabbrowser-tabs[orient="vertical"] .tab-icon-stack {
+  padding: 3px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.05);
+  outline: 1px solid rgba(255, 255, 255, 0.06);
+  outline-offset: -1px;
+}
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[selected] .tab-icon-stack {
+  background-color: var(--rune-tint-16);
+  outline-color: var(--rune-tint-30);
+}
+
+/* Close button: hidden until hovered, like the tools on an unfocused split. */
+#tabbrowser-tabs[orient="vertical"] .tab-close-button {
+  opacity: 0;
+  border-radius: 7px !important;
+  transition: opacity 120ms ease-out;
+}
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:hover .tab-close-button { opacity: 0.7; }
+#tabbrowser-tabs[orient="vertical"] .tab-close-button:hover {
+  opacity: 1;
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Playing audio: runeterm's green busy dot instead of the speaker glyph tint. */
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[soundplaying] .tab-label::after {
+  content: "";
+  display: inline-block;
+  width: 7px; height: 7px;
+  margin-inline-start: 8px;
+  border-radius: 50%;
+  background: var(--rune-busy);
+  box-shadow: 0 0 8px rgba(60, 207, 108, 0.55);
+  vertical-align: middle;
+}
+
+/* Needs attention: the orange dot, pulsing. */
+#tabbrowser-tabs .tabbrowser-tab[attention] .tab-label,
+#tabbrowser-tabs .tabbrowser-tab[titlechanged]:not([selected]) .tab-label {
+  color: var(--rune-attention) !important;
+}
+
+/* Pinned tabs: tiles. */
+#pinned-tabs-container .tab-background,
+#vertical-pinned-tabs-container .tab-background {
+  border-radius: 10px !important;
+  background-color: rgba(255, 255, 255, 0.04) !important;
+}
+
+/* New tab: quiet, like runeterm's "+ New tab". */
+#vertical-tabs-newtab-button, #tabs-newtab-button {
+  color: var(--rune-dim) !important;
+  fill: var(--rune-dim) !important;
+}
+#vertical-tabs-newtab-button:hover, #tabs-newtab-button:hover { color: var(--rune-text) !important; }
+
+/* Hairline between pinned tabs and the rest. */
+#vertical-pinned-tabs-splitter, #pinned-tabs-splitter { opacity: 0.4; }
+
+/* ---------------------------------------------------------- menus and panels */
+menupopup, panel {
+  --panel-background: var(--rune-surface1) !important;
+  --panel-color: var(--rune-text) !important;
+  --panel-border-color: rgba(255, 255, 255, 0.09) !important;
+  --panel-border-radius: 12px !important;
+}
+menupopup menuitem, menupopup menu { border-radius: 7px !important; }
+menupopup menuitem[_moz-menuactive], menupopup menu[_moz-menuactive] {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+/* ------------------------------------------- no stock purple: the session's colour */
+:root {
+  --color-accent-primary:        var(--rune-accent) !important;
+  --color-accent-primary-hover:  color-mix(in srgb, var(--rune-accent) 85%, white) !important;
+  --color-accent-primary-active: color-mix(in srgb, var(--rune-accent) 70%, white) !important;
+  --button-background-color-primary: var(--rune-accent) !important;
+  --button-text-color-primary:   #0b0b0d !important;
+  --toolbarbutton-icon-fill-attention: var(--rune-accent) !important;
+}
+/* Pressed / open toolbar buttons (the sidebar toggle, menus): a faint square, not purple. */
+toolbarbutton[checked] > .toolbarbutton-icon,
+toolbarbutton[checked] > .toolbarbutton-badge-stack,
+toolbarbutton[open] > .toolbarbutton-icon,
+toolbarbutton[open] > .toolbarbutton-badge-stack,
+#sidebar-button[checked] > .toolbarbutton-icon,
+#sidebar-button[expanded] > .toolbarbutton-icon {
+  background-color: rgba(255, 255, 255, 0.10) !important;
+  fill: var(--rune-text) !important;
+}
+
+/* Breathing room between the favicon tile and the title. */
+#tabbrowser-tabs[orient="vertical"] .tab-icon-stack { margin-inline-end: 6px !important; }
+
+/* The search-engine switcher in the address bar: a neutral tile, not stock grey-purple. */
+#urlbar-searchmode-switcher {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  border-radius: 7px !important;
+}
+#urlbar-searchmode-switcher:hover { background-color: rgba(255, 255, 255, 0.10) !important; }

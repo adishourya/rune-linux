@@ -1,0 +1,5 @@
+post_install() {
+    # The theme for the next initramfs build (the ISO build and the installer rebuild it).
+    plymouth-set-default-theme rune 2>/dev/null || true
+}
+post_upgrade() { post_install; }

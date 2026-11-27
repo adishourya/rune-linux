@@ -1,0 +1,92 @@
+# dunst in runeterm's style (~/code/rune_ghostty/crates/runeterm/src/ui.rs):
+# dark popover cards, a white hairline, Inter, the title bright and the body dim.
+# The session's colour (progress bars, the edge of normal notifications) is in
+# dunstrc.d/50-rune-accent.conf, which the rune bar rewrites when the spooky session changes.
+
+[global]
+    monitor = 0
+    follow = mouse
+
+    # Top right, under the bar (52px) with the frame's 8px gap.
+    origin = top-right
+    offset = (16, 64)
+    width = (320, 420)
+    height = (0, 300)
+    notification_limit = 5
+    gap_size = 8
+    layer = overlay
+
+    # The card: runeterm's popover surface, radius 14, hairline border.
+    background = "#131417"
+    foreground = "#eef0f3"
+    frame_width = 1
+    frame_color = "#ffffff17"
+    corner_radius = 14
+    separator_height = 0
+    padding = 14
+    horizontal_padding = 16
+    text_icon_padding = 14
+
+    # Type: TITLE 13/600 bright, BODY 12.5/420 dim; the app name as a CAPS label.
+    font = Inter 10
+    markup = full
+    format = "<span size='x-small' weight='650' letter_spacing='600' foreground='#565c66'>%a</span>\n<b>%s</b>\n<span foreground='#8b919b'>%b</span>"
+    alignment = left
+    vertical_alignment = center
+    line_height = 2
+    word_wrap = yes
+    ellipsize = end
+    ignore_newline = no
+    show_age_threshold = 60
+    stack_duplicates = true
+    hide_duplicate_count = false
+    show_indicators = no
+
+    # Icons on a rounded tile, like runeterm's program logos.
+    enable_recursive_icon_lookup = true
+    icon_position = left
+    min_icon_size = 28
+    max_icon_size = 40
+    icon_corner_radius = 9
+
+    # Progress (volume, brightness, copies): a thin rounded meter.
+    progress_bar = true
+    progress_bar_height = 6
+    progress_bar_frame_width = 0
+    progress_bar_min_width = 150
+    progress_bar_max_width = 420
+    progress_bar_corner_radius = 3
+
+    # Left click dismisses, middle runs the default action, right clears them all.
+    mouse_left_click = close_current
+    mouse_middle_click = do_action, close_current
+    mouse_right_click = close_all
+
+    sort = yes
+    idle_threshold = 120
+
+[urgency_low]
+    background = "#0f1013"
+    foreground = "#8b919b"
+    frame_color = "#ffffff0f"
+    timeout = 4
+
+[urgency_normal]
+    background = "#131417"
+    foreground = "#eef0f3"
+    timeout = 6
+
+# Needs attention: runeterm's attention orange on the edge, and it stays until dismissed.
+[urgency_critical]
+    background = "#16120f"
+    foreground = "#eef0f3"
+    frame_color = "#ff9a3c99"
+    highlight = "#ff9a3c"
+    timeout = 0
+
+# Volume / mic / brightness popups (~/.config/hypr/scripts/osd.sh): one compact line,
+# "Volume  62%", over the meter; no app label.
+[osd]
+    category = osd
+    format = "<b>%s</b>   <span foreground='#8b919b'>%b</span>"
+    history_ignore = yes

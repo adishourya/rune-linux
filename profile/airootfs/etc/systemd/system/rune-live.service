@@ -1,0 +1,11 @@
+[Unit]
+Description=rune-linux live session user
+Before=getty@tty1.service systemd-user-sessions.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/rune-live-setup
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

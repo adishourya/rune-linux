@@ -1,0 +1,9 @@
+post_install() {
+    # Network, Bluetooth and the login screen on from the first boot.
+    systemctl enable NetworkManager.service bluetooth.service ly@tty2.service >/dev/null 2>&1 || true
+    fc-cache -s >/dev/null 2>&1 || true
+}
+
+post_upgrade() {
+    fc-cache -s >/dev/null 2>&1 || true
+}

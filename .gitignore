@@ -1,0 +1,14 @@
+# build output
+/repo/
+/work/
+/out/
+/vm/
+/.profile/
+# makepkg
+pkgbuilds/*/src/
+pkgbuilds/*/pkg/
+pkgbuilds/*/*.pkg.tar.*
+pkgbuilds/*/*.zip
+pkgbuilds/*/*.tar.gz
+pkgbuilds/runeterm/runeterm/
+pkgbuilds/runeterm/ghostty/

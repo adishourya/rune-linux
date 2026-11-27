@@ -1,0 +1,11 @@
+{
+  "policies": {
+    "DisableTelemetry": true,
+    "DontCheckDefaultBrowser": true,
+    "Preferences": {
+      "toolkit.legacyUserProfileCustomizations.stylesheets": { "Value": true, "Status": "default" },
+      "sidebar.revamp": { "Value": true, "Status": "default" },
+      "sidebar.verticalTabs": { "Value": true, "Status": "default" }
+    }
+  }
+}

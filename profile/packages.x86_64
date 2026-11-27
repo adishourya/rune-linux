@@ -1,0 +1,39 @@
+# ---- base system ----
+base
+linux
+linux-firmware-intel
+linux-firmware-amdgpu
+linux-firmware-radeon
+linux-firmware-nvidia
+linux-firmware-realtek
+linux-firmware-atheros
+linux-firmware-mediatek
+linux-firmware-broadcom
+linux-firmware-cirrus
+sof-firmware
+intel-ucode
+amd-ucode
+mkinitcpio
+mkinitcpio-archiso
+syslinux
+sudo
+pciutils
+usbutils
+nano
+
+# ---- graphics: every GPU on the ISO; the installer keeps only this machine's ----
+mesa
+vulkan-intel
+vulkan-radeon
+vulkan-swrast
+intel-media-driver
+libva-mesa-driver
+nvidia-open
+nvidia-utils
+
+# ---- the desktop (rune-desktop pulls in Hyprland, the bar, runeterm, Firefox, network, Bluetooth) ----
+rune-desktop
+rune-plymouth
+
+# ---- the installer (removed from installed systems) ----
+rune-calamares

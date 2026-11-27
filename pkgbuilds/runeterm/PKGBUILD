@@ -1,0 +1,41 @@
+# runeterm (and its session daemon, spooky) from source: https://github.com/adishourya/runeterm
+# libghostty-vt is built first (zig), then runeterm (cargo) and spooky (zig) link it statically.
+pkgname=runeterm-git
+pkgver=r45.fdfb6fe
+pkgrel=1
+pkgdesc="A terminal on libghostty-vt with persistent spooky sessions"
+arch=(x86_64)
+url="https://github.com/adishourya/runeterm"
+license=(MIT)
+# Drawn with Vulkan on Wayland; all of these are loaded at runtime (runeterm links only libc).
+depends=(glibc gcc-libs wayland libxkbcommon vulkan-icd-loader ttf-martian-mono)
+makedepends=(git zig rust clang)
+provides=(runeterm spooky)
+conflicts=(runeterm spooky)
+options=(!lto !debug)
+source=("runeterm::git+https://github.com/adishourya/runeterm.git"
+        "ghostty::git+https://github.com/ghostty-org/ghostty.git#tag=vt-1.0.0")
+sha256sums=(SKIP SKIP)
+
+pkgver() {
+    cd runeterm
+    printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+build() {
+    export ZIG_GLOBAL_CACHE_DIR="$srcdir/zig-cache"
+    (cd ghostty && zig build -Demit-lib-vt -Doptimize=ReleaseFast --prefix "$srcdir/ghostty-vt")
+    export GHOSTTY_VT_PREFIX="$srcdir/ghostty-vt"
+    (cd runeterm && cargo build --release --locked -p runeterm)
+    (cd runeterm/spooky && zig build -Doptimize=ReleaseFast -Dvt-prefix="$GHOSTTY_VT_PREFIX")
+}
+
+package() {
+    cd runeterm
+    install -Dm755 target/release/runeterm "$pkgdir/usr/bin/runeterm"
+    install -Dm755 spooky/zig-out/bin/spooky "$pkgdir/usr/bin/spooky"
+    install -Dm644 assets/runeterm.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/runeterm.svg"
+    # The repo's desktop entry runs ~/.local/bin/runeterm (a personal install); this one runs /usr/bin.
+    sed 's|^Exec=.*|Exec=runeterm|' assets/runeterm.desktop | install -Dm644 /dev/stdin "$pkgdir/usr/share/applications/runeterm.desktop"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

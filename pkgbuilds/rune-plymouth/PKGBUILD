@@ -1,0 +1,14 @@
+# rune-linux's boot splash (Plymouth): the rune on near-black, three dots breathing below it.
+pkgname=rune-plymouth
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="rune-linux's Plymouth boot splash"
+arch=(any)
+url="https://github.com/adishourya/rune-linux"
+license=(MIT)
+depends=(plymouth)
+install=rune-plymouth.install
+
+package() {
+    install -Dm644 "$startdir/rune/"* -t "$pkgdir/usr/share/plymouth/themes/rune/"
+}

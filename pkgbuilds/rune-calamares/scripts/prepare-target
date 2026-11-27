@@ -1,0 +1,19 @@
+#!/bin/sh
+# Calamares, right after the live system is copied to the new root ($1): what mkarchiso keeps only on
+# the ISO goes back in, and what only the live session needs comes out.
+set -eu
+root="$1"
+iso=/run/archiso/bootmnt/arch/boot
+
+# mkarchiso empties /boot in the live image; the kernel is on the ISO. (CPU microcode goes into the
+# initramfs through mkinitcpio's microcode hook, from /usr/lib/firmware.)
+install -Dm644 "$iso/x86_64/vmlinuz-linux" "$root/boot/vmlinuz-linux"
+
+# The live session's setup: archiso's initramfs hooks, autologin, passwordless sudo, the live desktop.
+rm -f  "$root/etc/mkinitcpio.conf.d/archiso.conf"
+rm -rf "$root/etc/systemd/system/getty@tty1.service.d"
+rm -f  "$root/etc/sudoers.d/liveuser"
+rm -f  "$root/etc/profile.d/rune-live.sh"
+rm -f  "$root/etc/systemd/system/rune-live.service" "$root/etc/systemd/system/multi-user.target.wants/rune-live.service"
+rm -f  "$root/usr/local/bin/rune-live-setup"
+rm -f  "$root/etc/xdg/autostart/rune-install.desktop"

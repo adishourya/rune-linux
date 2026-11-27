@@ -1,0 +1,4 @@
+#!/bin/sh
+# Starts the installer (Calamares) as root on the live user's Wayland session.
+exec sudo --preserve-env=WAYLAND_DISPLAY,XDG_RUNTIME_DIR,XDG_SESSION_TYPE,QT_QPA_PLATFORM \
+    QT_QPA_PLATFORM=wayland calamares "$@"

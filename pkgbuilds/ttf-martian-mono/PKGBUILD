@@ -1,0 +1,17 @@
+# Martian Mono by Evil Martians (the variable font): https://github.com/evilmartians/mono
+pkgname=ttf-martian-mono
+pkgver=1.1.0
+pkgrel=1
+pkgdesc="Martian Mono, a monospaced font by Evil Martians (variable)"
+arch=(any)
+url="https://github.com/evilmartians/mono"
+license=(OFL-1.1)
+source=("$pkgname-$pkgver.zip::https://github.com/evilmartians/mono/releases/download/v$pkgver/martian-mono-$pkgver-variable.zip"
+        "OFL-$pkgver.txt::https://raw.githubusercontent.com/evilmartians/mono/v$pkgver/OFL.txt")
+sha256sums=('b87730975931dc2dbf0129ecf392ccaf8d29f46bc05e995703da4155db510867'
+            SKIP)
+
+package() {
+    install -Dm644 MartianMonoVF.ttf "$pkgdir/usr/share/fonts/martian-mono/MartianMonoVF.ttf"
+    install -Dm644 "OFL-$pkgver.txt" "$pkgdir/usr/share/licenses/$pkgname/OFL.txt"
+}

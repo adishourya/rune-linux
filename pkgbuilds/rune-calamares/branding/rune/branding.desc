@@ -1,0 +1,32 @@
+# rune-linux's look for Calamares: runeterm's dark chrome, the default session colour as accent.
+---
+componentName:  rune
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 960px,620px
+windowPlacement: center
+sidebar: widget
+navigation: widget
+strings:
+    productName:         "rune-linux"
+    shortProductName:    "rune"
+    version:             "0.1"
+    shortVersion:        "0.1"
+    versionedName:       "rune-linux 0.1"
+    shortVersionedName:  "rune 0.1"
+    bootloaderEntryName: "rune"
+    productUrl:          "https://github.com/adishourya/rune-linux"
+    supportUrl:          "https://github.com/adishourya/rune-linux/issues"
+    knownIssuesUrl:      "https://github.com/adishourya/rune-linux/issues"
+images:
+    productIcon:    "logo.svg"
+    productLogo:    "logo.svg"
+    productWelcome: "logo.svg"
+style:
+    SidebarBackground:        "#070708"
+    SidebarText:              "#8b919b"
+    SidebarTextCurrent:       "#eef0f3"
+    SidebarBackgroundCurrent: "#16171a"
+slideshow:    "show.qml"
+slideshowAPI: 2

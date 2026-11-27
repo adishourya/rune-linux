@@ -1,0 +1,74 @@
+// rune-linux boot splash: runeterm's near-black, the rune in the session colour, three dots that
+// breathe in turn. Also asks for the disk passphrase on encrypted installs.
+
+Window.SetBackgroundTopColor(0.027, 0.027, 0.031);
+Window.SetBackgroundBottomColor(0.027, 0.027, 0.031);
+
+cx = Window.GetX() + Window.GetWidth() / 2;
+cy = Window.GetY() + Window.GetHeight() / 2;
+
+logo.image = Image("logo.png");
+logo.sprite = Sprite(logo.image);
+logo.sprite.SetX(cx - logo.image.GetWidth() / 2);
+logo.sprite.SetY(cy - logo.image.GetHeight() / 2 - 30);
+
+dot_image = Image("dot.png");
+for (i = 0; i < 3; i++) {
+    dots[i] = Sprite(dot_image);
+    dots[i].SetX(cx - 25 + i * 20);
+    dots[i].SetY(cy + logo.image.GetHeight() / 2 + 10);
+    dots[i].SetOpacity(0.25);
+}
+
+t = 0;
+fun refresh() {
+    t++;
+    for (i = 0; i < 3; i++) {
+        // each dot peaks a third of a cycle after the last
+        phase = Math.Sin((t / 14) - i * 1.05);
+        dots[i].SetOpacity(0.25 + 0.75 * Math.Max(0, phase));
+    }
+}
+Plymouth.SetRefreshFunction(refresh);
+
+// ---- passphrase (encrypted disks) ----
+field.image = Image("field.png");
+field.sprite = Sprite(field.image);
+field.sprite.SetX(cx - field.image.GetWidth() / 2);
+field.sprite.SetY(cy + logo.image.GetHeight() / 2 + 40);
+field.sprite.SetOpacity(0);
+prompt.sprite = Sprite();
+
+fun show_password(prompt_text, count) {
+    for (i = 0; i < 3; i++) dots[i].SetOpacity(0);
+    field.sprite.SetOpacity(1);
+    prompt.image = Image.Text(prompt_text, 0.545, 0.569, 0.608, 1, "Sans 12");
+    prompt.sprite.SetImage(prompt.image);
+    prompt.sprite.SetX(cx - prompt.image.GetWidth() / 2);
+    prompt.sprite.SetY(field.sprite.GetY() - prompt.image.GetHeight() - 10);
+    prompt.sprite.SetOpacity(1);
+    for (i = 0; bullets[i] || i < count; i++) {
+        if (!bullets[i]) bullets[i] = Sprite(dot_image);
+        bullets[i].SetX(cx - field.image.GetWidth() / 2 + 18 + i * 16);
+        bullets[i].SetY(field.sprite.GetY() + field.image.GetHeight() / 2 - 5);
+        bullets[i].SetZ(10);
+        if (i < count && i < 18) bullets[i].SetOpacity(1); else bullets[i].SetOpacity(0);
+    }
+}
+fun show_normal() {
+    field.sprite.SetOpacity(0);
+    prompt.sprite.SetOpacity(0);
+    for (i = 0; bullets[i]; i++) bullets[i].SetOpacity(0);
+}
+Plymouth.SetDisplayPasswordFunction(show_password);
+Plymouth.SetDisplayNormalFunction(show_normal);
+
+// ---- messages (e.g. a failed disk check), quietly under everything ----
+message.sprite = Sprite();
+fun show_message(text) {
+    message.image = Image.Text(text, 0.545, 0.569, 0.608, 1, "Sans 10");
+    message.sprite.SetImage(message.image);
+    message.sprite.SetX(cx - message.image.GetWidth() / 2);
+    message.sprite.SetY(Window.GetY() + Window.GetHeight() - 60);
+}
+Plymouth.SetMessageFunction(show_message);

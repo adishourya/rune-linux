@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Install rune-linux
+Exec=rune-install
+Icon=rune-install
+X-GNOME-Autostart-enabled=true

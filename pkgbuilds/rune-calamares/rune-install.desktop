@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Install rune-linux
+Comment=Install rune-linux onto this computer
+Exec=rune-install
+Icon=rune-install
+Terminal=false
+Categories=System;
+Keywords=install;installer;calamares;

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- rune-linux: Raidho (ᚱ) on runeterm's dark tile -->
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="#0b0b0b"/>
+  <rect x="8.75" y="8.75" width="110.5" height="110.5" rx="27.25" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="1.5"/>
+  <g fill="none" stroke="#8ab5f7" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M46 30v68"/>
+    <path d="M46 30l30 17-30 17"/>
+    <path d="M46 64l32 34"/>
+  </g>
+</svg>
