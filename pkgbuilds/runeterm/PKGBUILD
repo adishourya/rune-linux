@@ -1,7 +1,7 @@
 # runeterm (and its session daemon, spooky) from source: https://github.com/adishourya/runeterm
 # libghostty-vt is built first (zig), then runeterm (cargo) and spooky (zig) link it statically.
 pkgname=runeterm-git
-pkgver=r45.fdfb6fe
+pkgver=r47.3009dac
 pkgrel=1
 pkgdesc="A terminal on libghostty-vt with persistent spooky sessions"
 arch=(x86_64)
@@ -24,10 +24,13 @@ pkgver() {
 
 build() {
     export ZIG_GLOBAL_CACHE_DIR="$srcdir/zig-cache"
-    (cd ghostty && zig build -Demit-lib-vt -Doptimize=ReleaseFast --prefix "$srcdir/ghostty-vt")
+    # zig builds for the build machine's own CPU unless told otherwise: built on CI, that crashed
+    # (SIGILL) on other CPUs. x86-64-v2 runs on anything from about 2009 on.
+    local cpu=-Dcpu=x86_64_v2
+    (cd ghostty && zig build -Demit-lib-vt -Doptimize=ReleaseFast $cpu --prefix "$srcdir/ghostty-vt")
     export GHOSTTY_VT_PREFIX="$srcdir/ghostty-vt"
     (cd runeterm && cargo build --release --locked -p runeterm)
-    (cd runeterm/spooky && zig build -Doptimize=ReleaseFast -Dvt-prefix="$GHOSTTY_VT_PREFIX")
+    (cd runeterm/spooky && zig build -Doptimize=ReleaseFast $cpu -Dvt-prefix="$GHOSTTY_VT_PREFIX")
 }
 
 package() {

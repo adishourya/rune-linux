@@ -20,3 +20,5 @@ rm -f  "$root/etc/xdg/autostart/rune-install.desktop"
 # The live image masks the login screen (it would take the console from the live session's tty1);
 # the installed system uses it (services-systemd enables it).
 rm -f  "$root/etc/systemd/system/ly@tty2.service"
+# The live image's logs in RAM only, and no suspend: not for the installed system.
+rm -f  "$root/etc/systemd/journald.conf.d/volatile-storage.conf" "$root/etc/systemd/logind.conf.d/do-not-suspend.conf"

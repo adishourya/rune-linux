@@ -2,7 +2,7 @@
 # machine. Lives only on the ISO; the install removes it.
 pkgname=rune-calamares
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="rune-linux's Calamares setup: settings, branding, hardware scripts"
 arch=(any)
 url="https://github.com/adishourya/rune-linux"
