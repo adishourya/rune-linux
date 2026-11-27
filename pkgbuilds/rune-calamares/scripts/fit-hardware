@@ -1,7 +1,9 @@
 #!/bin/bash
-# Calamares, inside the new system: keep the GPU drivers this machine needs, remove the rest.
-# The ISO carries mesa (Intel, AMD, virtual GPUs) and NVIDIA's open driver (Turing, 2018, and newer).
+# Calamares, from the live system, with the new system at $1: keep the GPU drivers this machine
+# needs, remove the rest. The ISO carries mesa (Intel, AMD, virtual GPUs) and NVIDIA's open driver
+# (Turing, 2018, and newer).
 set -u
+root="${1:?usage: fit-hardware NEW_ROOT}"
 
 gpus=$(lspci -nn -d ::0300; lspci -nn -d ::0302; lspci -nn -d ::0380)
 echo "GPUs:"; echo "$gpus"
@@ -16,19 +18,20 @@ done < <(grep -oi '\[10de:[0-9a-f]\{4\}\]' <<<"$gpus" | cut -d: -f2 | tr -d ']')
 
 remove() {
     local present=()
-    for p in "$@"; do pacman -Q "$p" >/dev/null 2>&1 && present+=("$p"); done
-    [ ${#present[@]} -gt 0 ] && pacman -Rns --noconfirm "${present[@]}"
+    for p in "$@"; do pacman --sysroot "$root" -Q "$p" >/dev/null 2>&1 && present+=("$p"); done
+    [ ${#present[@]} -gt 0 ] && pacman --sysroot "$root" -Rns --noconfirm "${present[@]}"
     return 0
 }
 
 if [ "$nvidia_ok" = 1 ]; then
     echo "NVIDIA (Turing or newer): keeping nvidia-open"
     # Kernel modesetting, and the modules in the initramfs so the boot splash shows on the NVIDIA screen.
-    printf 'options nvidia_drm modeset=1 fbdev=1\n' > /etc/modprobe.d/rune-nvidia.conf
-    printf 'MODULES+=(nvidia nvidia_modeset nvidia_uvm nvidia_drm)\n' > /etc/mkinitcpio.conf.d/rune-nvidia.conf
+    mkdir -p "$root/etc/modprobe.d" "$root/etc/mkinitcpio.conf.d"
+    printf 'options nvidia_drm modeset=1 fbdev=1\n' > "$root/etc/modprobe.d/rune-nvidia.conf"
+    printf 'MODULES+=(nvidia nvidia_modeset nvidia_uvm nvidia_drm)\n' > "$root/etc/mkinitcpio.conf.d/rune-nvidia.conf"
     # Laptops: S0ix power management, so the screen comes back after suspend.
     if ls /sys/class/power_supply/BAT* >/dev/null 2>&1; then
-        install -Dm644 /usr/share/rune/nvidia/nvidia-s0ix.conf /etc/modprobe.d/nvidia-s0ix.conf
+        install -Dm644 "$root/usr/share/rune/nvidia/nvidia-s0ix.conf" "$root/etc/modprobe.d/nvidia-s0ix.conf"
     fi
 else
     if has_vendor 10de; then echo "NVIDIA older than Turing: using the open-source nouveau driver"; fi

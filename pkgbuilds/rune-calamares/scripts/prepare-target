@@ -17,3 +17,6 @@ rm -f  "$root/etc/profile.d/rune-live.sh"
 rm -f  "$root/etc/systemd/system/rune-live.service" "$root/etc/systemd/system/multi-user.target.wants/rune-live.service"
 rm -f  "$root/usr/local/bin/rune-live-setup"
 rm -f  "$root/etc/xdg/autostart/rune-install.desktop"
+# The live image masks the login screen (it would take the console from the live session's tty1);
+# the installed system uses it (services-systemd enables it).
+rm -f  "$root/etc/systemd/system/ly@tty2.service"

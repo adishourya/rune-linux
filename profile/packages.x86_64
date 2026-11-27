@@ -17,6 +17,9 @@ mkinitcpio
 mkinitcpio-archiso
 syslinux
 sudo
+which
+grub
+efibootmgr
 pciutils
 usbutils
 nano
